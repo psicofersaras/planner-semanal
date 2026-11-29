@@ -492,7 +492,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
     </section>
 
     <p class="privacy">La semana no se guarda: al cerrar o recargar la pestaña, se borra. Expórtala antes de cerrar. Sin nombres ni datos clínicos dentro.</p>
-    <p class="privacy" style="border:0;padding-top:0;margin-top:0">Versión de prueba (v7.3, 29 nov). Si algo no se entiende o no funciona, cuéntaselo a Fer.</p>
+    <p class="privacy" style="border:0;padding-top:0;margin-top:0">Versión de prueba (v7.4, 29 nov). Si algo no se entiende o no funciona, cuéntaselo a Fer.</p>
     <div class="fb"><span>¿Tienes ideas para mejorarlo? Cuéntamelas.</span><a class="btn" id="fb-btn" href="https://ig.me/m/psicofersaras" target="_blank" rel="noopener noreferrer">Dar feedback</a></div>
   </aside>
 
@@ -1001,11 +1001,11 @@ const SEC={sueno:['Sueño',2],trabajo:['Trabajo',0],estudios:['Estudios',0],comi
   gente:['Ver a gente',3],casa:['Casa y recados',5],huecos:['Tus huecos',null],estudios2:['Estudios',0],ejercicio:['Ejercicio',1],ocio:['Ocio',4],mio:['Tiempo para ti',6],fin:['Repaso',null]};
 const SECS=Object.keys(SEC);
 const FLEX={
-  salud:{q:'¿Tienes médico o alguna cita de salud esta semana?',ex:['Médico','Dentista','Fisio','Análisis o pruebas','Psicólogo','Vacuna','Acompañar a alguien'],dur:60,hueco:false,rep:null,later:'Citas de salud'},
+  salud:{q:'¿Tienes médico o alguna cita de salud?',ex:['Médico','Dentista','Fisio','Análisis o pruebas','Psicólogo','Vacuna','Acompañar a alguien'],dur:60,hueco:false,rep:null,later:'Citas de salud'},
   viajes:{q:'¿Tienes algún viaje o día fuera?',ex:['Viaje','Escapada','Día fuera','Visitar a la familia'],later:'Viaje',rep:null},
   gente:{q:'¿Has quedado o quieres quedar con alguien?',ex:['Quedar con una amiga','Quedar con un amigo','Café con alguien','Comida familiar','Plan en pareja','Plan con los niños','Cumpleaños','Llamar a alguien'],dur:90,hueco:true,rep:false,later:'Ver a alguien'},
   casa:{q:'¿Tienes recados o tareas de casa?',ex:['Hacer la compra','Limpiar','Lavadora','Llevar a los niños','Reunión del cole','Banco o papeleo','Taller o ITV','Recoger un paquete','Cocinar para varios días'],dur:60,hueco:true,rep:false,later:'Casa y recados'},
-  ejercicio:{q:'¿Quieres moverte o hacer ejercicio esta semana?',ex:['Caminar','Gimnasio','Correr','Yoga o estirar','Nadar','Bici','Bailar','Deporte en equipo'],dur:60,hueco:true,rep:true,later:'Ejercicio'},
+  ejercicio:{q:'¿Quieres moverte o hacer ejercicio?',ex:['Caminar','Gimnasio','Correr','Yoga o estirar','Nadar','Bici','Bailar','Deporte en equipo'],dur:60,hueco:true,rep:true,later:'Ejercicio'},
   ocio:{q:'¿Quieres un rato para algo que te guste?',ex:['Leer','Serie o peli','Música','Videojuegos','Salir a cenar','Cine o concierto','Una afición','Dar un paseo'],dur:60,hueco:true,rep:false,later:'Ocio'},
   mio:{q:'¿Quieres un rato para ti?',ex:['Un rato a solas','Siesta','Meditar','Escribir','Baño tranquilo','Peluquería','No hacer nada'],dur:30,hueco:true,rep:false,later:'Un rato para ti'}};
 const FKEYS=Object.keys(FLEX);
@@ -1045,7 +1045,13 @@ function choiceW(b,opts,val,on,cls){
   b.appendChild(g);
 }
 const YN=[['si','Sí'],['no','No']];
-const durPick=(b,list,val,on)=>choiceW(b,list.map(m=>[m,fmtDur(m)]),val,on,'chips');
+function durPick(b,list,val,on){
+  const own=val!=null&&!list.includes(val);
+  choiceW(b,list.map(m=>[m,fmtDur(m)]),own?null:val,on,'chips');
+  const g=b.lastChild,c=el('button','chip big','Otro');c.type='button';c.setAttribute('aria-pressed',own);g.appendChild(c);
+  const box=el('div');box.hidden=!own;box.appendChild(sliderW('w-durown','Elige el rato',5,240,5,own?val:60,v=>on(v)));b.appendChild(box);
+  c.addEventListener('click',()=>{g.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');box.hidden=false;on(+box.querySelector('input[type=range]').value)});
+}
 function tagsW(b,list){const r=el('div','flow eg');r.appendChild(el('span','arr','Por ejemplo:'));list.forEach(t=>r.appendChild(el('span','tag',t)));b.appendChild(r)}
 function pair(a,b){const r=el('div','row pair');r.style.flexWrap='nowrap';a.style.flex='1';b.style.flex='1';r.append(a,b);return r}
 function sliderW(id,label,min,max,step,val,on,zeroText){
@@ -1192,8 +1198,8 @@ function clashUI(b,g,api){
 
 /* ---------- preguntas ---------- */
 const TXT={
-  trabajo:{si:'¿Vas a trabajar esta semana?',sched:'¿Tu horario de trabajo es igual cada día?',days:'¿Qué días trabajas?',time:'¿De qué hora a qué hora trabajas?',split:'¿Vuelves a trabajar después de una pausa?',go:'¿Te desplazas para ir a trabajar?',goNo:'No, trabajo desde casa'},
-  clases:{si:'¿Tienes clases esta semana?',sched:'¿Tus clases son a la misma hora cada día?',days:'¿Qué días tienes clase?',time:'¿De qué hora a qué hora tienes clase?',split:'¿Tienes más clases después de una pausa?',go:'¿Te desplazas para ir a clase?',goNo:'No, son en casa'},
+  trabajo:{si:'¿Trabajas?',sched:'¿Tu horario de trabajo es igual cada día?',days:'¿Qué días trabajas?',time:'¿De qué hora a qué hora trabajas?',split:'¿Vuelves a trabajar después de una pausa?',go:'¿Te desplazas para ir a trabajar?',goNo:'No, trabajo desde casa'},
+  clases:{si:'¿Tienes clases?',sched:'¿Tus clases son a la misma hora cada día?',days:'¿Qué días tienes clase?',time:'¿De qué hora a qué hora tienes clase?',split:'¿Tienes más clases después de una pausa?',go:'¿Te desplazas para ir a clase?',goNo:'No, son en casa'},
   estudio:{sched:'¿Estudias a la misma hora cada día?',days:'¿Qué días estudias?',time:'¿De qué hora a qué hora estudias?',split:'¿Estudias otro rato ese mismo día?',go:'¿Dónde estudias?',goNo:'En casa'}};
 const daysOf=a=>a.days;
 const isIrr=a=>a.sched==='irregular'||a.sched==='semanal';
@@ -1237,7 +1243,7 @@ function itemSteps(push,sec,it,opt){
 }
 function huecoSteps(P,sec,it){
   const n=it.title,ex=sec==='ejercicio',reset=()=>it.picks=null;
-  P('n',n+': ¿cuántas veces esta semana?','',b=>choiceW(b,[1,2,3,4,5].map(x=>[x,x===1?'1 vez':x+' veces']),it.times,v=>{it.times=v;reset()},'chips'),{choice:()=>it.times});
+  P('n',n+': ¿cuántas veces a la semana?','',b=>choiceW(b,[1,2,3,4,5].map(x=>[x,x===1?'1 vez':x+' veces']),it.times,v=>{it.times=v;reset()},'chips'),{choice:()=>it.times});
   P('dur',n+': ¿cuánto rato?','Cada vez.',b=>durPick(b,[15,30,45,60,90,120],it.hdur,v=>{it.hdur=v;reset()}),{choice:()=>it.hdur});
   P('pref',n+': ¿cuándo te viene mejor?','',b=>choiceW(b,[['m','Por la mañana'],['t','Por la tarde o noche'],['x','Me da igual']],it.pref,v=>{it.pref=v;reset()}),{choice:()=>it.pref});
   if(it.times&&it.hdur&&it.pref)P('picks',n+': te cabe aquí','Si te encaja, pulsa «Siguiente».',b=>{
