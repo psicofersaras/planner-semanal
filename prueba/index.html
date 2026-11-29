@@ -492,7 +492,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
     </section>
 
     <p class="privacy">La semana no se guarda: al cerrar o recargar la pestaña, se borra. Expórtala antes de cerrar. Sin nombres ni datos clínicos dentro.</p>
-    <p class="privacy" style="border:0;padding-top:0;margin-top:0">Versión de prueba (v7.2, 29 nov). Si algo no se entiende o no funciona, cuéntaselo a Fer.</p>
+    <p class="privacy" style="border:0;padding-top:0;margin-top:0">Versión de prueba (v7.3, 29 nov). Si algo no se entiende o no funciona, cuéntaselo a Fer.</p>
     <div class="fb"><span>¿Tienes ideas para mejorarlo? Cuéntamelas.</span><a class="btn" id="fb-btn" href="https://ig.me/m/psicofersaras" target="_blank" rel="noopener noreferrer">Dar feedback</a></div>
   </aside>
 
@@ -1285,14 +1285,14 @@ function getSteps(){
   if(S.events.length)push({sec:null,k:'modo',t:'Ya tienes una semana hecha',h:'',choice:()=>W.mode,r(b){choiceW(b,[['replace','Empezar de cero','Se puede deshacer'],['add','Añadir a lo que hay']],W.mode,v=>W.mode=v)}});
   const gate=(sec,k,t,h,get,set)=>push({sec,grp:k,k:k+'-si',t,h,choice:get,r(b){choiceW(b,YN,get(),set)},skip:()=>set('no')});
   /* sueño */
-  gate('sueno','sueno','¿Ponemos tus horas de sueño?','Así sé qué ratos tienes de verdad.',()=>W.sleepYes,v=>W.sleepYes=v);
+  W.sleepYes='si';
   if(sleepOn()){
-    const P=(k,t,h,r,x)=>push(Object.assign({sec:'sueno',grp:'sueno',k:'sueno-'+k,t,h,r,skip:()=>W.sleepYes='no'},x));
+    const P=(k,t,h,r,x)=>push(Object.assign({sec:'sueno',grp:'sueno',k:'sueno-'+k,t,h,r},x));
+    P('wake','¿A qué hora te despiertas?','La hora real, no la ideal.',b=>b.appendChild(tSlider('w-wake','Me despierto a las',W.wake,180,840,v=>W.wake=v)));
     P('bed','¿A qué hora te duermes?','La hora real, no la ideal.',b=>b.appendChild(tSlider('w-bed','Me duermo a las',W.bed,1080,1800,v=>W.bed=v)));
-    P('wake','¿A qué hora te levantas?','',b=>b.appendChild(tSlider('w-wake','Me levanto a las',W.wake,180,840,v=>W.wake=v)));
-    P('wkd','¿El fin de semana cambia?','',b=>choiceW(b,YN,W.wkd,v=>W.wkd=v),{choice:()=>W.wkd});
-    if(wkdOn()){P('wkbed','Viernes y sábado, ¿a qué hora te duermes?','',b=>b.appendChild(tSlider('w-wkbed','Me duermo a las',W.wkBed,1080,1800,v=>W.wkBed=v)));
-      P('wkwake','Sábado y domingo, ¿a qué hora te levantas?','',b=>b.appendChild(tSlider('w-wkwake','Me levanto a las',W.wkWake,240,900,v=>W.wkWake=v)))}
+    P('wkd','¿Tu horario de sueño cambia el fin de semana?','Si te despiertas o te duermes a otra hora el sábado y el domingo.',b=>choiceW(b,YN,W.wkd,v=>W.wkd=v),{choice:()=>W.wkd});
+    if(wkdOn()){P('wkwake','Sábado y domingo, ¿a qué hora te despiertas?','',b=>b.appendChild(tSlider('w-wkwake','Me despierto a las',W.wkWake,240,900,v=>W.wkWake=v)));
+      P('wkbed','Viernes y sábado, ¿a qué hora te duermes?','',b=>b.appendChild(tSlider('w-wkbed','Me duermo a las',W.wkBed,1080,1800,v=>W.wkBed=v)))}
     P('wind','¿Quieres un rato para desconectar antes de dormir?','Sin pantallas ni tareas.',b=>choiceW(b,YN,W.windYes,v=>W.windYes=v),{choice:()=>W.windYes});
     if(W.windYes==='si')P('windt','¿Cuánto rato?','',b=>durPick(b,[15,30,45,60,90],W.windSet?W.wind:null,v=>{W.wind=v;W.windSet=true}),{choice:()=>W.windSet});
   }
