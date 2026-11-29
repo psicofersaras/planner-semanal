@@ -492,7 +492,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
     </section>
 
     <p class="privacy">La semana no se guarda: al cerrar o recargar la pestaña, se borra. Expórtala antes de cerrar. Sin nombres ni datos clínicos dentro.</p>
-    <p class="privacy" style="border:0;padding-top:0;margin-top:0">Versión de prueba (v7.4, 29 nov). Si algo no se entiende o no funciona, cuéntaselo a Fer.</p>
+    <p class="privacy" style="border:0;padding-top:0;margin-top:0">Versión de prueba (v7.5, 29 nov). Si algo no se entiende o no funciona, cuéntaselo a Fer.</p>
     <div class="fb"><span>¿Tienes ideas para mejorarlo? Cuéntamelas.</span><a class="btn" id="fb-btn" href="https://ig.me/m/psicofersaras" target="_blank" rel="noopener noreferrer">Dar feedback</a></div>
   </aside>
 
@@ -1198,7 +1198,7 @@ function clashUI(b,g,api){
 
 /* ---------- preguntas ---------- */
 const TXT={
-  trabajo:{si:'¿Trabajas?',sched:'¿Tu horario de trabajo es igual cada día?',days:'¿Qué días trabajas?',time:'¿De qué hora a qué hora trabajas?',split:'¿Vuelves a trabajar después de una pausa?',go:'¿Te desplazas para ir a trabajar?',goNo:'No, trabajo desde casa'},
+  trabajo:{si:'¿Trabajas?',sched:'¿Tu horario de trabajo es igual cada día?',days:'¿Qué días trabajas?',time:'¿De qué hora a qué hora trabajas?',split:'¿Tienes horario partido?',go:'¿Te desplazas para ir a trabajar?',goNo:'No, trabajo desde casa'},
   clases:{si:'¿Tienes clases?',sched:'¿Tus clases son a la misma hora cada día?',days:'¿Qué días tienes clase?',time:'¿De qué hora a qué hora tienes clase?',split:'¿Tienes más clases después de una pausa?',go:'¿Te desplazas para ir a clase?',goNo:'No, son en casa'},
   estudio:{sched:'¿Estudias a la misma hora cada día?',days:'¿Qué días estudias?',time:'¿De qué hora a qué hora estudias?',split:'¿Estudias otro rato ese mismo día?',go:'¿Dónde estudias?',goNo:'En casa'}};
 const daysOf=a=>a.days;
@@ -1215,9 +1215,10 @@ function actSteps(push,sec,k){
       tramosW(b,'w-'+k+'i'+d+'_',x.tramos,()=>x.touched=true);
     }));
   }else{
-    P('time',T.time,k==='estudio'?'':'La hora real. El trayecto va después.',b=>{const[lo,hi]=waking();spanW(b,'w-'+k+'t',a.tr,lo,hi)});
-    P('split',T.split,k==='estudio'?'':'Por ejemplo, por la tarde.',b=>choiceW(b,YN,a.split,v=>a.split=v),{choice:()=>a.split});
-    if(a.split==='si')P('time2','¿Y esa segunda parte?','',b=>{const[lo,hi]=waking();const m=Math.min(hi-30,parseT(a.tr.e)+15);if(parseT(a.tr2.s)<m){a.tr2.s=fmt(m);a.tr2.e=fmt(Math.min(hi,Math.max(m+60,parseT(a.tr2.e))))}spanW(b,'w-'+k+'u',a.tr2,m,hi)});
+    P('split',T.split,k==='trabajo'?'Por ejemplo: de 9:00 a 14:00 y de 16:00 a 19:00.':k==='estudio'?'':'Por ejemplo, por la tarde.',b=>choiceW(b,YN,a.split,v=>a.split=v),{choice:()=>a.split});
+    if(!a.split)return;
+    P('time',a.split==='si'?'Primera parte: ¿de qué hora a qué hora?':T.time,k==='estudio'?'':'La hora real. El trayecto va después.',b=>{const[lo,hi]=waking();spanW(b,'w-'+k+'t',a.tr,lo,hi)});
+    if(a.split==='si')P('time2','Segunda parte: ¿de qué hora a qué hora?','',b=>{const[lo,hi]=waking();const m=Math.min(hi-30,parseT(a.tr.e)+15);if(parseT(a.tr2.s)<m){a.tr2.s=fmt(m);a.tr2.e=fmt(Math.min(hi,Math.max(m+60,parseT(a.tr2.e))))}spanW(b,'w-'+k+'u',a.tr2,m,hi)});
   }
   P('go',T.go,'',b=>choiceW(b,k==='estudio'?[['no','En casa'],['si','Fuera','Biblioteca, academia…']]:[['si','Sí'],['no',T.goNo]],a.go,v=>a.go=v),{choice:()=>a.go});
   if(a.go==='si'){
