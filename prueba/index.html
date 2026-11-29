@@ -492,7 +492,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
     </section>
 
     <p class="privacy">La semana no se guarda: al cerrar o recargar la pestaña, se borra. Expórtala antes de cerrar. Sin nombres ni datos clínicos dentro.</p>
-    <p class="privacy" style="border:0;padding-top:0;margin-top:0">Versión de prueba (v7.1, 27 nov). Si algo no se entiende o no funciona, cuéntaselo a Fer.</p>
+    <p class="privacy" style="border:0;padding-top:0;margin-top:0">Versión de prueba (v7.2, 29 nov). Si algo no se entiende o no funciona, cuéntaselo a Fer.</p>
     <div class="fb"><span>¿Tienes ideas para mejorarlo? Cuéntamelas.</span><a class="btn" id="fb-btn" href="https://ig.me/m/psicofersaras" target="_blank" rel="noopener noreferrer">Dar feedback</a></div>
   </aside>
 
@@ -1281,9 +1281,7 @@ function getSteps(){
   const pos=e=>{const c=secOf(e),L=W.it[c];return SECS.indexOf(c)*100+(L&&e.it?L.list.findIndex(x=>x.id===e.it)+1:99)};
   const checks=(sec,n)=>{all=all||clashes(buildEvents(),W.okc);const me=SECS.indexOf(sec)*100+(n==null?99:n+1);all.filter(g=>Math.max(...g.pairs.flatMap(p=>[p.A,p.B]).map(pos))===me).forEach(g=>push({sec,grp:'cl',k:'cl-'+g.key,clash:true,
     t:'Tienes dos cosas a la vez',h:'«'+g.a+'» y «'+g.b+'» no caben en el mismo rato. ¿Qué cambiamos?',choice:()=>null,later:()=>{},r(b){clashUI(b,g,{evs:()=>buildEvents(),set:(e,l)=>{W.moves[e.key]=l},pend:e=>W.pend.push({t:evName(e),a:e.area}),ok:k=>W.okc.push(k),then:drawStep})}}))};
-  push({sec:null,k:'intro',t:'Vamos a ordenar tu semana',h:'Una pregunta por pantalla. Si no sabes algo, lo dejas para luego.',r(b){
-    const row=el('div','flow');[['Sueño',2],['Trabajo o estudios',0],['Comidas',6],['Citas',1],['Gente',3],['Casa',5],['Ocio',4]].forEach(([t,i])=>{const x=el('span','tag');const c=area(areaByIndex(i)).color;x.style.background=c;x.style.color=textOn(c);x.style.borderColor=edge(c);x.textContent=t;row.appendChild(x)});
-    b.appendChild(row);b.appendChild(el('p','note','Cada color es una parte de tu semana.'))}});
+  push({sec:null,k:'intro',t:'Vamos a ordenar tu semana',h:'Una pregunta por pantalla. Si no sabes algo, lo dejas para luego.',r(b){}});
   if(S.events.length)push({sec:null,k:'modo',t:'Ya tienes una semana hecha',h:'',choice:()=>W.mode,r(b){choiceW(b,[['replace','Empezar de cero','Se puede deshacer'],['add','Añadir a lo que hay']],W.mode,v=>W.mode=v)}});
   const gate=(sec,k,t,h,get,set)=>push({sec,grp:k,k:k+'-si',t,h,choice:get,r(b){choiceW(b,YN,get(),set)},skip:()=>set('no')});
   /* sueño */
